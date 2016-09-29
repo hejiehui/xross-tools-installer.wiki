@@ -62,34 +62,52 @@
 如果我们想解决系统理解的难题，我们就需要人人都懂，无需翻译的媒介来表达。并且针对不同的问题领域，我们需要专门的工具。我认为需要做到以下几个方面
 
 ## 1 图形化编辑
-俗话说百闻不如一见。由于人天生对图形比对文字理解来的更快，更自然。所以首先我认为能可视化系统顶层模型的工具是解决上述问题的手段。其次是需要基于模型而不是代码做开发。
+俗话说百闻不如一见。由于人天生对图形比对文字理解来的更快，更自然。所以首先我认为能可视化系统顶层模型的工具是解决上述问题的手段。由于问题领域本身具有的本质复杂度，往往一张图不能完全表达整个系统，所以需要支持子图，要做到主图与子图之间可关联。这样可以做到从抽象到具体的层级递进，让人拥有看系统的“鹰眼”
 
 ## 2 基于模型而不是代码
-基于模型而不是代码开发，将业务模型和数据模型从代码里面解放出来，直接使用模型代替代码生成，而且在不同阶段模型都是同一个。这样可以将模型与代码有效的相关联。解决了上述的图形和实际系统脱节的问题
+基于模型而不是代码开发，很多代码其实描述的是业务模型或者数据模型，而这种方式是笨拙的。所以正确的思路是要将业务模型和数据模型从代码里面解放出来，模型就用模型自身来描述。也有些工具通过代码生成来完成模型到实现的关联，但这存在上面提到的细节丢失问题，并且无法有效做到双向同步。要做到活的模型，必须直接使用模型代替代码生成，而且在不同阶段模型都是同一个。如此可以将模型与代码有效的相关联。
 
 ## 3 分而治之
-根据我的实际工作经验，我发现下面几个方面需要也可能引入这些工具。
+不同领域的模型千差万别，无法通过一个统一的模型来描述，因此针对不同的需求，我们需要合适的模型和建模工具。根据我的实际工作经验，我认为下面几个方面需要，并且也可能引入这些工具。
 
 * 行为。系统完成一个请求需要执行那些步骤，按照什么路径执行
 * 决策。给定一系列初始值，按照一定的规则给出结论
 * 状态。给定一系列状态和状态间的联系，通过发送事件触发状态间的转移
 
-
+这几个方面基本上覆盖了大多数开发的痛点。
 # 解决之道
-## Xross unit 
-专注描述工作如何完成的高层流程。系统的主线
-服务级别
-## Xross Decision tree 
-为复杂决策建模
-模块级别
-## Xross state 
-按照状态组织业务流程
-领域级别
-## Xeda
-SEDA model
-运行平台级别
+思想需要实际的工具才能落地。才能保证可以实现。下面就是我做的针对性的几个工具，每个关注开发领域里面一个特定的方面。
 
+## xUnit
+Xross unit是一个灵活的系统构建器。
 
+在Eclipse里面所见即所得的方式通过构建流程图来构建系统
 
-# build issue
-if export feature does not work, or can not be installed, make sure to restart exlipse
+运行时，其方式是通过对Context的处理来完成
+
+[xunit](https://github.com/hejiehui/xUnit)
+
+![xunit](https://github.com/hejiehui/xUnit/raw/master/doc/overview.png)
+
+## xDecision
+Xross Decision是商业智能领域常用的决策工具
+
+利用树形模型表达复杂的决策制定过程
+
+[xdecision](https://github.com/hejiehui/xDecision)
+
+![xdecison](https://github.com/hejiehui/xDecision/blob/master/doc/overview.png)
+
+### xState
+Xross State是状态机编辑器。用于对状态的变迁与控制建模
+
+[xstate](https://github.com/hejiehui/xState)
+![xstate](https://github.com/hejiehui/xState/raw/master/doc/overview.png)
+
+### xeda
+基于actor模型的微服务框架。目前还在开发中
+
+预览
+![xeda](https://github.com/hejiehui/xross-tools-installer/blob/master/doc/xeda.PNG)
+
+### [安装说明](https://github.com/hejiehui/xross-tools-installer)
