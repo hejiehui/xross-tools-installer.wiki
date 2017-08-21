@@ -2,6 +2,7 @@
 2017-08-18
 * 修正Xross Unit编辑器在拖动图形窗口时连线会穿过编辑单元的显示问题。
 * Xross Unit 0.9.3发布。包含一个MapContext的Context接口实现。方便用户快速开始新项目。
+被修正的图形显示问题如下
 ![display issue](https://github.com/hejiehui/xross-tools-installer/blob/master/doc/display_issue.PNG)
 
 # 1.1.7
