@@ -1,3 +1,8 @@
+# 1.2.0
+2020-08-25
+* Xross Unit编辑器支持并发分支的编辑
+* Xross Decision Tree编辑器支持自定义XDecisionTreeParser和PathEvaluator
+
 # 1.1.8
 2017-08-18
 * 修正Xross Unit编辑器在拖动图形窗口时连线会穿过编辑单元的显示问题。
